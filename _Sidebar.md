@@ -1,4 +1,3 @@
 This is the sidebar:
-
- [[Something]]
- [[SomethingElse]]
+- [[Something]]
+- [[SomethingElse]]
