@@ -1,3 +1,3 @@
 #### Breaking Change Information:
 
-  - [[popover-content-wrapper argument changes]]
+  - [[[popover content wrapper ...] Argument Changes]]
