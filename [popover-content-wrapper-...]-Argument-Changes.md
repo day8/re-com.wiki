@@ -1,8 +1,14 @@
 In re-com `0.10.0` we simplified the argument handling for building popovers (amongst other changes).
 
-Previously, you needed to specify the `showing?` and `position` 
+Previously, you needed to specify the `showing?` and `position` arguments in both the `popover-anchor-wrapper` and the  `popover-content-wrapper` components.
 
-First, create an event handler like this:
+`popover-anchor-wrapper` now "injects" these args at the end of the `popover-content-wrapper` component vector.
+
+So far this is all backwards compatible. You can leave your versions of these args in `popover-content-wrapper` and they will be ignored in favour of the injected ones. After all, it's a vector not a map.
+
+But it would be better if you removed them to avoid future confusion.
+
+Here is a typical popover:
 ```clj
 [popover-anchor-wrapper
   :showing? showing?
@@ -11,6 +17,23 @@ First, create an event handler like this:
              :label    "click me"
              :on-click #(swap! showing? not)]
   :popover  [popover-content-wrapper
+             :showing?  showing?
+             :position  :right-below
+             :on-cancel cancel-fn
+             :body      "Popover body text"]]
+```
+
+The breaking change comes when, instead of providing `popover-content-wrapper` as the argument to `:popover`, you provide your own component (which ultimately returns `popover-content-wrapper`), like this...
+```clj
+(defn my-popover
+
+[popover-anchor-wrapper
+  :showing? showing?
+  :position :right-below
+  :anchor   [button
+             :label    "click me"
+             :on-click #(swap! showing? not)]
+  :popover  [my-popover showing? :right-below cancel-fn ...]
              :showing?  showing?
              :position  :right-below
              :on-cancel cancel-fn
