@@ -17,8 +17,8 @@ Here is a typical popover:
              :label    "click me"
              :on-click #(swap! showing? not)]
   :popover  [popover-content-wrapper
-             :showing?  showing?
-             :position  :right-below
+             :showing?  showing?      ;; can now remove this
+             :position  :right-below  ;; can now remove this
              :on-cancel cancel-fn
              :body      "Popover body text"]]
 ```
@@ -26,6 +26,14 @@ Here is a typical popover:
 The breaking change comes when, instead of providing `popover-content-wrapper` as the argument to `:popover`, you provide your own component (which ultimately returns `popover-content-wrapper`), like this...
 ```clj
 (defn my-popover
+  [showing? position cancel-fn]
+  (let [] ;; local state goes here
+    (fn []
+      [popover-content-wrapper
+       :showing?         showing?
+       :position         position
+       :on-cancel        cancel-fn
+       :body             [v-box ...]]))) ;; actual popover body markup goes here
 
 [popover-anchor-wrapper
   :showing? showing?
@@ -33,9 +41,5 @@ The breaking change comes when, instead of providing `popover-content-wrapper` a
   :anchor   [button
              :label    "click me"
              :on-click #(swap! showing? not)]
-  :popover  [my-popover showing? :right-below cancel-fn ...]
-             :showing?  showing?
-             :position  :right-below
-             :on-cancel cancel-fn
-             :body      "Popover body text"]]
+  :popover  [my-popover showing? :right-below cancel-fn]]
 ```
