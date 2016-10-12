@@ -1,5 +1,3 @@
-## `popover-content-wrapper` Argument Changes
-
 In re-com `0.10.0` we simplified the argument handling for building popovers (amongst other changes).
 
 Previously, you needed to specify the `showing?` and `position` 
