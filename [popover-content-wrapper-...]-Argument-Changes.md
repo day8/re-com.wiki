@@ -6,7 +6,7 @@ Previously, you needed to specify the `showing?` and `position` arguments in bot
 
 So far this is all backwards compatible. You can leave your versions of these args in `popover-content-wrapper` and they will be ignored in favour of the injected ones. After all, it's a vector not a map.
 
-But it would be better if you removed them to avoid future confusion.
+But you should remove them to avoid future confusion.
 
 Here is a typical popover:
 ```clj
@@ -30,7 +30,7 @@ Like this:
 (defn my-popover
   [showing? position cancel-fn]
   (let [] ;; local state goes here
-    (fn []
+    (fn [showing? position cancel-fn]
       [popover-content-wrapper
        :showing?         showing?
        :position         position
@@ -43,7 +43,7 @@ Like this:
   :anchor   [button
              :label    "click me"
              :on-click #(swap! showing? not)]
-  :popover  [my-popover showing? :right-below cancel-fn]]
+  :popover  [my-popover showing? :right-below cancel-fn]] ;; showing? and position passed manually passed in
 ```
 
 You just need to adjust `my-popover` so that it no longer accepts `showing?` and `position` as positional args (no pun intended) but as keyword args.
@@ -53,7 +53,7 @@ Like this:
 (defn my-popover
   [cancel-fn & {:keys [showing? position]}]
   (let []
-    (fn []
+    (fn [cancel-fn & {:keys [showing? position]}]
       [popover-content-wrapper
        :showing?         showing?
        :position         position
@@ -66,5 +66,5 @@ Like this:
   :anchor   [button
              :label    "click me"
              :on-click #(swap! showing? not)]
-  :popover  [my-popover cancel-fn]] ;; removed showing? and :right-below 
+  :popover  [my-popover cancel-fn]] ;; removed showing? and :right-below (they will be injected)
 ```
