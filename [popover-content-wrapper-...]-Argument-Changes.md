@@ -4,7 +4,7 @@ Previously, you needed to specify the `showing?` and `position` arguments in bot
 
 `popover-anchor-wrapper` now "injects" these args at the end of the `popover-content-wrapper` component vector.
 
-So far this is all backwards compatible. You can leave your versions of these args in `popover-content-wrapper` and they will be ignored in favour of the injected ones. After all, it's a vector not a map.
+So far this is all backwards compatible. You can leave your versions of these args in `popover-content-wrapper` and they will be ignored in favour of the injected ones.
 
 But you should remove them to avoid future confusion.
 
@@ -23,7 +23,7 @@ Here is a typical popover:
              :body      "Popover body text"]]
 ```
 
-The breaking change comes when, instead of providing `popover-content-wrapper` as the argument to `:popover`, you provide your own component (which ultimately returns `popover-content-wrapper`).
+The breaking change comes in the case where, instead of providing `popover-content-wrapper` as the argument to `:popover`, you provide your own component (which ultimately returns `popover-content-wrapper`).
 
 Like this:
 ```clj
@@ -46,7 +46,7 @@ Like this:
   :popover  [my-popover showing? :right-below cancel-fn]] ;; showing? and position passed manually passed in
 ```
 
-You just need to adjust `my-popover` so that it no longer accepts `showing?` and `position` as positional args (no pun intended) but as keyword args.
+To get this arrangement working under the new version, you just need to adjust `my-popover` so that it no longer accepts `showing?` and `position` as positional args (no pun intended) but as keyword args (just like `popover-content-wrapper` itself).
 
 Like this:
 ```clj
