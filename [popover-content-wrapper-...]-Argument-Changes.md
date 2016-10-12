@@ -29,13 +29,13 @@ Like this:
 ```clj
 (defn my-popover
   [showing? position cancel-fn]
-  (let [] ;; local state goes here
+  (let []  ;; local state goes here
     (fn [showing? position cancel-fn]
       [popover-content-wrapper
        :showing?         showing?
        :position         position
        :on-cancel        cancel-fn
-       :body             [v-box ...]]))) ;; popover body markup goes here
+       :body             [v-box ...]])))  ;; popover body markup goes here
 
 [popover-anchor-wrapper
   :showing? showing?
@@ -43,7 +43,7 @@ Like this:
   :anchor   [button
              :label    "click me"
              :on-click #(swap! showing? not)]
-  :popover  [my-popover showing? :right-below cancel-fn]] ;; showing? and position passed manually passed in
+  :popover  [my-popover showing? :right-below cancel-fn]]  ;; showing? and position passed manually passed in
 ```
 
 To get this arrangement working under the new version, you just need to adjust `my-popover` so that it no longer accepts `showing?` and `position` as positional args (no pun intended) but as keyword args (just like `popover-content-wrapper` itself).
@@ -51,7 +51,7 @@ To get this arrangement working under the new version, you just need to adjust `
 Like this:
 ```clj
 (defn my-popover
-  [cancel-fn & {:keys [showing? position]}]
+  [cancel-fn & {:keys [showing? position]}]  ;; changed showing? and position to be kw args
   (let []
     (fn [cancel-fn & {:keys [showing? position]}]
       [popover-content-wrapper
@@ -66,5 +66,5 @@ Like this:
   :anchor   [button
              :label    "click me"
              :on-click #(swap! showing? not)]
-  :popover  [my-popover cancel-fn]] ;; removed showing? and :right-below (they will be injected)
+  :popover  [my-popover cancel-fn]]  ;; removed showing? and :right-below (they will be injected)
 ```
