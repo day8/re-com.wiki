@@ -43,7 +43,7 @@ Like this:
   :anchor   [button
              :label    "click me"
              :on-click #(swap! showing? not)]
-  :popover  [my-popover showing? :right-below cancel-fn]]  ;; showing? and position passed manually passed in
+  :popover  [my-popover showing? :right-below cancel-fn]]  ;; showing? and position manually passed in
 ```
 
 To get this arrangement working under the new version, you just need to adjust `my-popover` so that it no longer accepts `showing?` and `position` as positional args (no pun intended) but as keyword args (just like `popover-content-wrapper` itself).
