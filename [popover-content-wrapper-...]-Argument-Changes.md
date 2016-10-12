@@ -23,7 +23,9 @@ Here is a typical popover:
              :body      "Popover body text"]]
 ```
 
-The breaking change comes when, instead of providing `popover-content-wrapper` as the argument to `:popover`, you provide your own component (which ultimately returns `popover-content-wrapper`), like this...
+The breaking change comes when, instead of providing `popover-content-wrapper` as the argument to `:popover`, you provide your own component (which ultimately returns `popover-content-wrapper`).
+
+Like this:
 ```clj
 (defn my-popover
   [showing? position cancel-fn]
@@ -33,7 +35,7 @@ The breaking change comes when, instead of providing `popover-content-wrapper` a
        :showing?         showing?
        :position         position
        :on-cancel        cancel-fn
-       :body             [v-box ...]]))) ;; actual popover body markup goes here
+       :body             [v-box ...]]))) ;; popover body markup goes here
 
 [popover-anchor-wrapper
   :showing? showing?
@@ -42,4 +44,27 @@ The breaking change comes when, instead of providing `popover-content-wrapper` a
              :label    "click me"
              :on-click #(swap! showing? not)]
   :popover  [my-popover showing? :right-below cancel-fn]]
+```
+
+You just need to adjust `my-popover` so that it no longer accepts `showing?` and `position` as positional args (no pun intended) but as keyword args.
+
+Like this:
+```clj
+(defn my-popover
+  [cancel-fn & {:keys [showing? position]}]
+  (let []
+    (fn []
+      [popover-content-wrapper
+       :showing?         showing?
+       :position         position
+       :on-cancel        cancel-fn
+       :body             [v-box ...]])))
+
+[popover-anchor-wrapper
+  :showing? showing?
+  :position :right-below
+  :anchor   [button
+             :label    "click me"
+             :on-click #(swap! showing? not)]
+  :popover  [my-popover cancel-fn]] ;; removed showing? and :right-below 
 ```
